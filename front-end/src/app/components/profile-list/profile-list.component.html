@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>User Profiles</h1>
+ @if(loading){
+  <div class="loading">
+    <p>Loading user profiles...</p>
+  </div>
+ }
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+  
+  <div *ngIf="!loading && !error" class="profiles-grid">
+    <div *ngFor="let profile of profiles" class="profile-card">
+      <div class="profile-photo">
+        <img [src]="profile.photo" [alt]="profile.name">
+      </div>
+      <div class="profile-info">
+        <h2 class="profile-name">{{ profile.name }}</h2>
+        <p class="profile-email">{{ profile.email }}</p>
+        <p class="profile-bio">{{ profile.bio }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="!loading && !error && profiles.length === 0" class="no-profiles">
+    <p>No user profiles found</p>
+  </div>
+</div>
